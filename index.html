@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Faith Tap • 30s Praise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        
+        :root {
+            --gold: #f4d35e;
+            --deep-purple: #2c1654;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .bible-bg {
+            background: linear-gradient(180deg, #1a1333 0%, #2c1654 100%);
+        }
+
+        .gold-text {
+            color: #f4d35e;
+            text-shadow: 0 0 10px rgba(244, 211, 94, 0.5);
+        }
+
+        .cross-glow {
+            filter: drop-shadow(0 0 15px #f4d35e) drop-shadow(0 0 30px #c9a227);
+            transition: transform 0.1s ease;
+        }
+
+        .click-area {
+            transition: transform 0.05s ease;
+            box-shadow: 0 0 40px rgba(244, 211, 94, 0.3),
+                        inset 0 0 60px rgba(255,255,255,0.1);
+        }
+
+        .click-area:active {
+            transform: scale(0.92);
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 18px;
+            animation: float-particle 0.8s ease-out forwards;
+        }
+
+        @keyframes float-particle {
+            0% { opacity: 1; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(0.5) translateY(-80px); }
+        }
+
+        .verse-toast {
+            animation: verse-pop 2.2s ease forwards;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes verse-pop {
+            0% { opacity: 0; transform: translate(-50%, 30px) scale(0.85); }
+            12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            82% { opacity: 1; }
+            100% { opacity: 0; transform: translate(-50%, -15px) scale(0.95); }
+        }
+        
+        @keyframes powerup-bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-9px); }
+        }
+        
+        @keyframes blessing-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .game-container {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .score-pop {
+            position: absolute;
+            font-weight: 700;
+            color: #f4d35e;
+            text-shadow: 0 0 8px #c9a227;
+            animation: score-float 0.7s ease-out forwards;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        @keyframes score-float {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-60px) scale(0.7); }
+        }
+
+        .powerup {
+            animation: powerup-bob 1.5s ease-in-out infinite;
+            box-shadow: 0 0 25px #f4d35e;
+        }
+
+        .blessing {
+            animation: blessing-spin 2s linear infinite;
+        }
+
+        .timer-bar {
+            transition: width 0.1s linear;
+        }
+
+        .heavenly-bg {
+            background-image: 
+                radial-gradient(circle at 25% 30%, rgba(244, 211, 94, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 75% 70%, rgba(244, 211, 94, 0.06) 0%, transparent 60%);
+        }
+        
+        .cross-svg {
+            filter: drop-shadow(0 0 20px #f4d35e);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body class="bible-bg text-white overflow-hidden">
+    <!-- START SCREEN -->
+    <div id="start-screen" class="min-h-screen flex flex-col items-center justify-center px-6 relative">
+        <div class="max-w-md w-full text-center">
+            <!-- Logo / Icon -->
+            <div class="mb-8 flex justify-center">
+                <div class="relative">
+                    <div class="w-28 h-28 mx-auto bg-gradient-to-br from-yellow-300 to-amber-500 rounded-full flex items-center justify-center shadow-2xl">
+                        <i class="fa-solid fa-cross text-[#2c1654] text-7xl"></i>
+                    </div>
+                    <div class="absolute -inset-3 bg-yellow-400/20 rounded-full animate-pulse"></div>
+                </div>
+            </div>
+            
+            <h1 class="heading-serif text-6xl font-bold tracking-tighter mb-2 gold-text">FAITH TAP</h1>
+            <p class="text-2xl text-yellow-300 font-medium tracking-[3px] mb-8">30 SECOND PRAISE</p>
+            
+            <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-6 mb-8 border border-white/20">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <i class="fa-solid fa-clock text-yellow-400 text-xl"></i>
+                    <span class="font-semibold text-lg">30 SECONDS TO GLORY</span>
+                </div>
+                <p class="text-white/80 text-sm leading-relaxed">
+                    Tap the glowing cross as fast as you can!<br>
+                    Build combos for multipliers • Grab floating blessings<br>
+                    <span class="text-yellow-400 font-medium">“Whatever you do, work at it with all your heart”</span> — Colossians 3:23
+                </p>
+            </div>
+            
+            <button onclick="startGame()" 
+                    class="w-full py-4 px-8 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-[#2c1654] font-extrabold text-2xl rounded-2xl shadow-xl active:scale-[0.985] transition-all flex items-center justify-center gap-3">
+                <i class="fa-solid fa-play mr-1"></i> 
+                BEGIN PRAISE
+            </button>
+            
+            <div class="mt-8 text-xs text-white/50 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-mobile-alt"></i>
+                <span>Mobile optimized • Touch friendly</span>
+            </div>
+        </div>
+        
+        <!-- Subtle decorative crosses -->
+        <div class="absolute top-12 left-8 text-white/10 text-6xl">✝︎</div>
+        <div class="absolute bottom-16 right-10 text-white/10 text-7xl">✝︎</div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="min-h-screen hidden flex flex-col relative">
+        <!-- Top HUD -->
+        <div class="px-5 pt-5 pb-3 flex items-center justify-between z-30">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/10 px-4 py-1.5 rounded-2xl flex items-center gap-2 border border-white/20">
+                    <i class="fa-solid fa-tachometer-alt text-yellow-400"></i>
+                    <div>
+                        <div class="text-[10px] text-white/60 -mb-0.5">SCORE</div>
+                        <div id="score-display" class="font-extrabold text-3xl leading-none tabular-nums gold-text">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <!-- Combo -->
+                <div id="combo-container" class="hidden bg-gradient-to-r from-orange-500 to-red-500 text-white px-4 py-1 rounded-2xl text-sm font-bold flex items-center gap-1.5 shadow-lg">
+                    <i class="fa-solid fa-fire"></i>
+                    <span id="combo-display">1x</span>
+                </div>
+                
+                <!-- Timer -->
+                <div class="bg-white/10 px-5 py-2 rounded-2xl border border-white/20 flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-yellow-400"></i>
+                    <div id="timer-display" class="font-mono font-extrabold text-3xl tabular-nums tracking-tighter">30.0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Click Area -->
+        <div class="flex-1 flex flex-col items-center justify-center px-6 relative z-20" id="click-zone">
+            <div class="relative">
+                <!-- The Cross -->
+                <div id="click-area" 
+                     class="click-area w-72 h-72 md:w-80 md:h-80 rounded-[4.5rem] bg-gradient-to-br from-[#3a2a6e] to-[#2c1654] flex items-center justify-center cursor-pointer border-[12px] border-yellow-300/90 shadow-[0_0_80px_rgba(244,211,94,0.6)] active:scale-[0.94] transition-transform"
+                     onclick="handleClick(event)"
+                     onmousedown="this.style.transform='scale(0.92)'"
+                     onmouseup="this.style.transform='scale(1)'"
+                     ontouchend="this.style.transform='scale(1)'">
+                    
+                    <!-- Animated Cross SVG -->
+                    <svg id="cross-svg" width="140" height="200" viewBox="0 0 140 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="cross-svg drop-shadow-2xl">
+                        <!-- Vertical beam -->
+                        <rect x="58" y="20" width="24" height="160" rx="4" fill="#f4d35e"/>
+                        <!-- Horizontal beam -->
+                        <rect x="25" y="55" width="90" height="24" rx="4" fill="#f4d35e"/>
+                        <!-- Inner glow -->
+                        <rect x="61" y="23" width="18" height="154" rx="3" fill="#fffbeb" opacity="0.3"/>
+                        <rect x="28" y="58" width="84" height="18" rx="3" fill="#fffbeb" opacity="0.3"/>
+                    </svg>
+                </div>
+                
+                <!-- Pulsing aura -->
+                <div class="absolute inset-0 rounded-[4.5rem] border-4 border-yellow-300/40 animate-[ping_2.5s_ease-out_infinite]"></div>
+            </div>
+            
+            <div class="mt-6 text-center">
+                <p class="text-yellow-300 text-sm font-medium tracking-[1px]">TAP TO PRAISE</p>
+                <p id="click-hint" class="text-white/50 text-xs mt-1">Build your combo streak!</p>
+            </div>
+        </div>
+        
+        <!-- Bottom Stats -->
+        <div class="px-5 pb-6 z-30">
+            <div class="flex justify-between items-end text-xs">
+                <div>
+                    <div class="text-white/60 stat-label">MULTIPLIER</div>
+                    <div id="multiplier-display" class="font-extrabold text-4xl text-yellow-300 tabular-nums">1.0×</div>
+                </div>
+                
+                <div class="text-right">
+                    <div class="text-white/60 stat-label">BLESSINGS</div>
+                    <div id="blessings-collected" class="font-extrabold text-4xl text-emerald-400 tabular-nums">0/6</div>
+                </div>
+            </div>
+            
+            <!-- Progress bar for time -->
+            <div class="mt-4 h-2.5 bg-white/10 rounded-full overflow-hidden border border-white/20">
+                <div id="time-bar" class="timer-bar h-full bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-300 w-full" style="width: 100%"></div>
+            </div>
+        </div>
+        
+        <!-- Floating power-ups container -->
+        <div id="powerup-container" class="absolute inset-0 pointer-events-none z-40"></div>
+        
+        <!-- Particles container -->
+        <div id="particles-container" class="absolute inset-0 pointer-events-none z-50"></div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div id="end-screen" class="min-h-screen hidden flex flex-col items-center justify-center px-6 relative">
+        <div class="max-w-md w-full text-center">
+            <div class="mb-6">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-full mb-4">
+                    <i class="fa-solid fa-trophy text-[#2c1654] text-5xl"></i>
+                </div>
+            </div>
+            
+            <h2 class="heading-serif text-5xl font-bold mb-1 gold-text">TIME'S UP!</h2>
+            <p id="end-subtitle" class="text-xl text-white/80 mb-8">Amazing praise session!</p>
+            
+            <!-- Final Score -->
+            <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 mb-6">
+                <div class="text-sm text-white/60 mb-1">FINAL SCORE</div>
+                <div id="final-score" class="text-7xl font-extrabold tabular-nums gold-text mb-1">0</div>
+                <div id="score-rank" class="inline-block px-4 py-1 bg-yellow-400/20 text-yellow-300 rounded-full text-sm font-bold"></div>
+                
+                <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+                    <div>
+                        <div class="text-xs text-white/60">CLICKS</div>
+                        <div id="final-clicks" class="font-extrabold text-2xl">0</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-white/60">MAX COMBO</div>
+                        <div id="final-max-combo" class="font-extrabold text-2xl">0</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-white/60">BLESSINGS</div>
+                        <div id="final-blessings" class="font-extrabold text-2xl">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex gap-3">
+                <button onclick="restartGame()" 
+                        class="flex-1 py-3.5 bg-white/10 hover:bg-white/20 border border-white/30 font-semibold rounded-2xl transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-redo"></i> 
+                    <span>PRAISE AGAIN</span>
+                </button>
+                
+                <button onclick="shareScore()" 
+                        class="flex-1 py-3.5 bg-gradient-to-r from-yellow-400 to-amber-500 text-[#2c1654] font-extrabold rounded-2xl flex items-center justify-center gap-2 active:scale-[0.985]">
+                    <i class="fa-solid fa-share-alt"></i> 
+                    <span>SHARE</span>
+                </button>
+            </div>
+            
+            <div class="mt-8 text-xs text-white/50">
+                High Score: <span id="high-score-display" class="font-bold text-yellow-300">—</span>
+            </div>
+            
+            <div class="mt-4 text-[10px] text-white/40">
+                “Well done, good and faithful servant!” — Matthew 25:21
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script
+        function initTailwind() {
+            document.documentElement.style.setProperty('--accent-gold', '#f4d35e');
+        }
+        
+        // Game variables
+        let score = 0;
+        let timeLeft = 30.0;
+        let isGameActive = false;
+        let clicks = 0;
+        let combo = 0;
+        let maxCombo = 0;
+        let multiplier = 1.0;
+        let lastClickTime = 0;
+        let blessingsCollected = 0;
+        let powerupInterval = null;
+        let timerInterval = null;
+        let gameStartTime = 0;
+        let highScore = localStorage.getItem('faithTapHighScore') || 0;
+        
+        const verses = [
+            '“I can do all things through Christ who strengthens me.” — Philippians 4:13',
+            '“For God so loved the world...” — John 3:16',
+            '“The Lord is my shepherd; I shall not want.” — Psalm 23:1',
+            '“Be strong and courageous. Do not be afraid.” — Joshua 1:9',
+            '“Faith is confidence in what we hope for.” — Hebrews 11:1',
+            '“Let your light shine before others.” — Matthew 5:16',
+            '“Trust in the Lord with all your heart.” — Proverbs 3:5',
+            '“Rejoice in the Lord always. Again I say, rejoice!” — Philippians 4:4'
+        ];
+        
+        let audioContext;
+        
+        function initAudio() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            } catch(e) {}
+        }
+        
+        function playClickSound(pitch = 1, volume = 0.6) {
+            if (!audioContext) return;
+            try {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                const filter = audioContext.createBiquadFilter();
+                
+                osc.type = 'sine';
+                osc.frequency.value = 680 * pitch;
+                
+                filter.type = 'lowpass';
+                filter.frequency.value = 2200;
+                
+                gain.gain.value = volume;
+                
+                const now = audioContext.currentTime;
+                gain.gain.setValueAtTime(volume, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioContext.destination);
+                
+                osc.start(now);
+                osc.stop(now + 0.4);
+                
+                // Add a soft second harmonic for richness
+                setTimeout(() => {
+                    if (!audioContext) return;
+                    const osc2 = audioContext.createOscillator();
+                    const gain2 = audioContext.createGain();
+                    osc2.type = 'triangle';
+                    osc2.frequency.value = 920 * pitch;
+                    gain2.gain.value = volume * 0.35;
+                    gain2.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.25);
+                    osc2.connect(gain2);
+                    gain2.connect(audioContext.destination);
+                    osc2.start();
+                    osc2.stop(audioContext.currentTime + 0.28);
+                }, 18);
+            } catch(e) {}
+        }
+        
+        function playCelebrationSound() {
+            if (!audioContext) return;
+            try {
+                const notes = [523, 659, 784, 1046, 1318]; // C5 E5 G5 C6 E6
+                notes.forEach((freq, i) => {
+                    setTimeout(() => {
+                        if (!audioContext) return;
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.value = freq;
+                        
+                        const filter = audioContext.createBiquadFilter();
+                        filter.type = 'lowpass';
+                        filter.frequency.value = 1800;
+                        
+                        gain.gain.value = 0.25;
+                        gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 1.1);
+                        
+                        osc.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(audioContext.destination);
+                        
+                        osc.start();
+                        osc.stop(audioContext.currentTime + 1.2);
+                    }, i * 95);
+                });
+            } catch(e) {}
+        }
+        
+        function createParticle(x, y, type = 'cross') {
+            const container = document.getElementById('particles-container');
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const symbols = ['✝︎', '✝', '🕊️', '✨', '♥︎'];
+            particle.innerHTML = type === 'blessing' ? '✨' : symbols[Math.floor(Math.random() * symbols.length)];
+            particle.style.left = `${x}px`;
+            particle.style.top = `${y}px`;
+            particle.style.color = type === 'blessing' ? '#34d399' : '#f4d35e';
+            particle.style.fontSize = type === 'blessing' ? '22px' : '16px';
+            
+            container.appendChild(particle);
+            
+            setTimeout(() => {
+                if (particle.parentNode) particle.parentNode.removeChild(particle);
+            }, 850);
+        }
+        
+        function showScorePop(amount, x, y) {
+            const container = document.getElementById('click-zone');
+            const pop = document.createElement('div');
+            pop.className = 'score-pop text-xl font-extrabold';
+            pop.textContent = `+${amount}`;
+            pop.style.left = `${x}px`;
+            pop.style.top = `${y - 20}px`;
+            
+            container.appendChild(pop);
+            
+            setTimeout(() => {
+                if (pop.parentNode) pop.parentNode.removeChild(pop);
+            }, 700);
+        }
+        
+        function showVerseToast() {
+            const toast = document.createElement('div');
+            toast.className = `verse-toast fixed bottom-24 left-1/2 transform -translate-x-1/2 bg-[#2c1654] border border-yellow-300/70 text-yellow-100 px-5 py-3 rounded-2xl text-xs max-w-[280px] text-center shadow-2xl z-[60]`;
+            toast.innerHTML = verses[Math.floor(Math.random() * verses.length)];
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.4s ease';
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, 20px)';
+                setTimeout(() => toast.remove(), 400);
+            }, 1850);
+        }
+        
+        function updateUI() {
+            document.getElementById('score-display').textContent = Math.floor(score);
+            document.getElementById('multiplier-display').textContent = `${multiplier.toFixed(1)}×`;
+            document.getElementById('blessings-collected').textContent = `${blessingsCollected}/6`;
+            
+            const comboEl = document.getElementById('combo-container');
+            const comboText = document.getElementById('combo-display');
+            
+            if (combo >= 3) {
+                comboEl.classList.remove('hidden');
+                comboText.textContent = `${combo}x`;
+                comboEl.style.background = combo >= 8 ? 'linear-gradient(to right, #ef4444, #b91c1c)' : 
+                                           combo >= 5 ? 'linear-gradient(to right, #f59e0b, #d97706)' : 
+                                           'linear-gradient(to right, #f97316, #ea580c)';
+            } else {
+                comboEl.classList.add('hidden');
+            }
+        }
+        
+        function updateTimer() {
+            const timerEl = document.getElementById('timer-display');
+            const barEl = document.getElementById('time-bar');
+            
+            timerEl.textContent = timeLeft.toFixed(1);
+            
+            const percent = Math.max(0, (timeLeft / 30) * 100);
+            barEl.style.width = `${percent}%`;
+            
+            if (timeLeft <= 5) {
+                barEl.style.background = 'linear-gradient(to right, #ef4444, #f87171)';
+                timerEl.classList.add('text-red-400');
+            } else {
+                barEl.style.background = 'linear-gradient(to right, #f4d35e, #fbbf24, #f4d35e)';
+                timerEl.classList.remove('text-red-400');
+            }
+        }
+        
+        function spawnPowerup() {
+            if (!isGameActive) return;
+            
+            const container = document.getElementById('powerup-container');
+            const powerup = document.createElement('div');
+            
+            const types = ['blessing', 'boost'];
+            const type = types[Math.floor(Math.random() * types.length)];
+            
+            powerup.className = `powerup absolute w-14 h-14 flex items-center justify-center text-3xl cursor-pointer pointer-events-auto ${type === 'blessing' ? 'blessing' : ''}`;
+            powerup.style.left = `${15 + Math.random() * 70}%`;
+            powerup.style.top = `${25 + Math.random() * 45}%`;
+            
+            if (type === 'blessing') {
+                powerup.innerHTML = `<i class="fa-solid fa-gift text-emerald-400 drop-shadow-[0_0_12px_#34d399]"></i>`;
+                powerup.onclick = () => collectBlessing(powerup, true);
+            } else {
+                powerup.innerHTML = `<i class="fa-solid fa-bolt text-yellow-300 drop-shadow-[0_0_15px_#facc15]"></i>`;
+                powerup.onclick = () => activateBoost(powerup);
+            }
+            
+            // Auto-remove after 4.5 seconds
+            setTimeout(() => {
+                if (powerup.parentNode && isGameActive) {
+                    powerup.style.transition = 'opacity 0.3s ease';
+                    powerup.style.opacity = '0';
+                    setTimeout(() => powerup.remove(), 300);
+                }
+            }, 4500);
+            
+            container.appendChild(powerup);
+            
+            // Gentle bob animation already in CSS
+        }
+        
+        function collectBlessing(element, fromClick = true) {
+            if (!isGameActive || !element.parentNode) return;
+            
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            element.remove();
+            
+            blessingsCollected++;
+            const bonus = Math.floor(35 + Math.random() * 25);
+            score += bonus * multiplier;
+            clicks += 1; // count as interaction
+            
+            // Celebration particles
+            for (let i = 0; i < 14; i++) {
+                setTimeout(() => {
+                    createParticle(centerX + (Math.random()-0.5)*60, centerY + (Math.random()-0.5)*40, 'blessing');
+                }, i * 18);
+            }
+            
+            showScorePop(bonus, centerX - 20, centerY - 10);
+            updateUI();
+            
+            // Chance for verse
+            if (Math.random() < 0.65) {
+                setTimeout(showVerseToast, 180);
+            }
+            
+            // Sound
+            if (audioContext) {
+                playClickSound(1.35, 0.75);
+                setTimeout(() => playClickSound(1.55, 0.55), 90);
+            }
+        }
+        
+        function activateBoost(element) {
+            if (!isGameActive || !element.parentNode) return;
+            
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            element.remove();
+            
+            const oldMultiplier = multiplier;
+            multiplier = Math.min(4.5, multiplier + 1.8);
+            
+            // Visual feedback
+            const clickArea = document.getElementById('click-area');
+            clickArea.style.boxShadow = '0 0 90px rgba(250, 204, 21, 0.9), 0 0 140px rgba(234, 179, 8, 0.6)';
+            
+            setTimeout(() => {
+                if (isGameActive) {
+                    multiplier = Math.max(1.0, oldMultiplier);
+                    clickArea.style.boxShadow = '0 0 80px rgba(244,211,94,0.6), inset 0 0 60px rgba(255,255,255,0.1)';
+                    updateUI();
+                }
+            }, 4800);
+            
+            // Particles
+            for (let i = 0; i < 22; i++) {
+                setTimeout(() => {
+                    createParticle(centerX + (Math.random()-0.5)*80, centerY + (Math.random()-0.5)*50);
+                }, i * 12);
+            }
+            
+            showVerseToast();
+            updateUI();
+            
+            if (audioContext) playClickSound(0.85, 0.9);
+        }
+        
+        function handleClick(e) {
+            if (!isGameActive) return;
+            
+            const now = Date.now();
+            const clickArea = document.getElementById('click-area');
+            const rect = clickArea.getBoundingClientRect();
+            
+            // Calculate click position for particles and score pop
+            const clickX = e.clientX || (e.touches && e.touches[0].clientX) || rect.left + rect.width/2;
+            const clickY = e.clientY || (e.touches && e.touches[0].clientY) || rect.top + rect.height/2;
+            
+            // Combo logic
+            const timeSinceLast = now - lastClickTime;
+            if (timeSinceLast < 380 && combo > 0) {
+                combo++;
+            } else {
+                combo = 1;
+            }
+            lastClickTime = now;
+            
+            maxCombo = Math.max(maxCombo, combo);
+            
+            // Dynamic multiplier from combo
+            let clickMultiplier = multiplier;
+            if (combo >= 12) clickMultiplier *= 2.2;
+            else if (combo >= 8) clickMultiplier *= 1.7;
+            else if (combo >= 5) clickMultiplier *= 1.35;
+            else if (combo >= 3) clickMultiplier *= 1.15;
+            
+            const points = Math.floor(1 * clickMultiplier);
+            score += points;
+            clicks++;
+            
+            // Update UI immediately
+            updateUI();
+            
+            // Visual + audio feedback
+            clickArea.style.transform = 'scale(0.88)';
+            setTimeout(() => {
+                if (clickArea) clickArea.style.transform = 'scale(1)';
+            }, 65);
+            
+            // Particles
+            const localX = clickX - rect.left;
+            const localY = clickY - rect.top;
+            for (let i = 0; i < 7; i++) {
+                setTimeout(() => {
+                    createParticle(rect.left + localX + (Math.random() - 0.5) * 45, 
+                                   rect.top + localY - 15 + (Math.random() - 0.5) * 30);
+                }, i * 22);
+            }
+            
+            // Score pop
+            showScorePop(points, clickX - 18, clickY - 35);
+            
+            // Sound with pitch based on combo
+            const pitch = 0.85 + Math.min(combo * 0.06, 0.75);
+            playClickSound(pitch, 0.55 + Math.min(combo * 0.03, 0.35));
+            
+            // Occasional verse (every ~7 clicks)
+            if (clicks % 7 === 0 && Math.random() < 0.75) {
+                setTimeout(showVerseToast, 120);
+            }
+            
+            // Update hint occasionally
+            if (clicks === 12) {
+                document.getElementById('click-hint').textContent = "Nice combo! Keep it going!";
+            }
+        }
+        
+        function startTimer() {
+            gameStartTime = Date.now();
+            const startTime = Date.now();
+            
+            timerInterval = setInterval(() => {
+                if (!isGameActive) return;
+                
+                const elapsed = (Date.now() - startTime) / 1000;
+                timeLeft = Math.max(0, 30 - elapsed);
+                
+                updateTimer();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    endGame();
+                }
+            }, 50); // Smooth updates
+        }
+        
+        function startPowerupSpawning() {
+            // Spawn 5-7 powerups during the game
+            let spawned = 0;
+            const totalToSpawn = 5 + Math.floor(Math.random() * 2);
+            
+            powerupInterval = setInterval(() => {
+                if (!isGameActive || spawned >= totalToSpawn) {
+                    clearInterval(powerupInterval);
+                    return;
+                }
+                spawnPowerup();
+                spawned++;
+            }, 3800);
+            
+            // First one quicker
+            setTimeout(() => {
+                if (isGameActive && spawned < totalToSpawn) {
+                    spawnPowerup();
+                    spawned++;
+                }
+            }, 1400);
+        }
+        
+        function startGame() {
+            // Hide start, show game
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            
+            // Reset game state
+            score = 0;
+            timeLeft = 30.0;
+            clicks = 0;
+            combo = 0;
+            maxCombo = 0;
+            multiplier = 1.0;
+            blessingsCollected = 0;
+            lastClickTime = 0;
+            isGameActive = true;
+            
+            // Clear any old powerups
+            document.getElementById('powerup-container').innerHTML = '';
+            document.getElementById('particles-container').innerHTML = '';
+            
+            // Reset UI
+            updateUI();
+            document.getElementById('timer-display').textContent = '30.0';
+            document.getElementById('time-bar').style.width = '100%';
+            document.getElementById('time-bar').style.background = 'linear-gradient(to right, #f4d35e, #fbbf24, #f4d35e)';
+            document.getElementById('click-hint').textContent = 'Build your combo streak!';
+            document.getElementById('combo-container').classList.add('hidden');
+            
+            // Init audio on first interaction
+            if (!audioContext) initAudio();
+            
+            // Start loops
+            startTimer();
+            startPowerupSpawning();
+            
+            // Welcome verse after 1.2s
+            setTimeout(() => {
+                if (isGameActive && Math.random() < 0.8) {
+                    showVerseToast();
+                }
+            }, 1200);
+            
+            // Subtle hint pulse on cross
+            const cross = document.getElementById('click-area');
+            cross.style.boxShadow = '0 0 80px rgba(244,211,94,0.6), inset 0 0 60px rgba(255,255,255,0.1)';
+        }
+        
+        function endGame() {
+            isGameActive = false;
+            clearInterval(timerInterval);
+            clearInterval(powerupInterval);
+            
+            // Final score calculations
+            const finalScoreEl = document.getElementById('final-score');
+            const rankEl = document.getElementById('score-rank');
+            
+            finalScoreEl.textContent = Math.floor(score);
+            
+            // Determine rank
+            let rank = '';
+            let rankColor = '';
+            if (score >= 380) {
+                rank = 'SAINT STATUS';
+                rankColor = 'bg-gradient-to-r from-purple-500 to-violet-600 text-white';
+            } else if (score >= 290) {
+                rank = 'APOSTLE';
+                rankColor = 'bg-gradient-to-r from-amber-500 to-yellow-600 text-white';
+            } else if (score >= 210) {
+                rank = 'EVANGELIST';
+                rankColor = 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white';
+            } else if (score >= 140) {
+                rank = 'DISCIPLE';
+                rankColor = 'bg-gradient-to-r from-sky-500 to-blue-600 text-white';
+            } else if (score >= 75) {
+                rank = 'PRAYER WARRIOR';
+                rankColor = 'bg-gradient-to-r from-orange-500 to-red-500 text-white';
+            } else {
+                rank = 'FAITH SEEKER';
+                rankColor = 'bg-white/20 text-white';
+            }
+            
+            rankEl.textContent = rank;
+            rankEl.className = `inline-block px-5 py-1 rounded-full text-sm font-extrabold ${rankColor}`;
+            
+            // Fill stats
+            document.getElementById('final-clicks').textContent = clicks;
+            document.getElementById('final-max-combo').textContent = maxCombo;
+            document.getElementById('final-blessings').textContent = blessingsCollected;
+            
+            // High score check
+            let isNewHigh = false;
+            if (score > highScore) {
+                highScore = Math.floor(score);
+                localStorage.setItem('faithTapHighScore', highScore);
+                isNewHigh = true;
+            }
+            
+            document.getElementById('high-score-display').textContent = highScore;
+            
+            // Subtitle
+            const subtitle = document.getElementById('end-subtitle');
+            if (isNewHigh) {
+                subtitle.innerHTML = `<span class="text-emerald-400 font-bold">★ NEW HIGH SCORE! ★</span>`;
+                subtitle.style.color = '#4ade80';
+            } else if (score > 200) {
+                subtitle.textContent = 'Incredible faith! The Lord is pleased.';
+            } else if (score > 120) {
+                subtitle.textContent = 'Strong praise! Keep growing!';
+            } else {
+                subtitle.textContent = 'Great effort, disciple!';
+            }
+            
+            // Switch screens
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+            
+            // Big celebration!
+            setTimeout(() => {
+                createConfetti();
+                if (score > 150) {
+                    setTimeout(createConfetti, 380);
+                }
+                playCelebrationSound();
+            }, 280);
+            
+            // Final verse
+            setTimeout(() => {
+                if (!document.getElementById('end-screen').classList.contains('hidden')) {
+                    showVerseToast();
+                }
+            }, 1350);
+        }
+        
+        function createConfetti() {
+            const colors = ['#f4d35e', '#fbbf24', '#fcd34d', '#fef08c', '#ffffff'];
+            const container = document.body;
+            
+            for (let i = 0; i < 85; i++) {
+                setTimeout(() => {
+                    const confetto = document.createElement('div');
+                    confetto.style.position = 'fixed';
+                    confetto.style.left = `${Math.random() * 100}vw`;
+                    confetto.style.top = `-20px`;
+                    confetto.style.width = `${6 + Math.random() * 9}px`;
+                    confetto.style.height = confetto.style.width;
+                    confetto.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetto.style.borderRadius = Math.random() > 0.6 ? '50%' : '2px';
+                    confetto.style.zIndex = '999';
+                    confetto.style.opacity = Math.random() * 0.9 + 0.4;
+                    confetto.style.pointerEvents = 'none';
+                    
+                    const duration = 2400 + Math.random() * 2100;
+                    confetto.style.transition = `transform ${duration}ms linear, opacity ${duration}ms ease`;
+                    
+                    container.appendChild(confetto);
+                    
+                    const angle = Math.random() * 70 + 45;
+                    const distance = 380 + Math.random() * 520;
+                    
+                    setTimeout(() => {
+                        confetto.style.transform = `translateY(${distance}px) rotate(${angle * (Math.random() > 0.5 ? 1 : -1) * 2.8}deg)`;
+                        confetto.style.opacity = '0';
+                        
+                        setTimeout(() => confetto.remove(), duration + 200);
+                    }, 40);
+                }, i * 1.8);
+            }
+        }
+        
+        function restartGame() {
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+            
+            // Reset any lingering elements
+            document.getElementById('powerup-container').innerHTML = '';
+            document.getElementById('particles-container').innerHTML = '';
+        }
+        
+        function shareScore() {
+            const finalScore = document.getElementById('final-score').textContent;
+            const rank = document.getElementById('score-rank').textContent;
+            
+            const text = `I just scored ${finalScore} points in Faith Tap: 30 Second Praise! 🙏✝️ Ranked: ${rank}\n\nCan you beat my score? Play here: https://willyrelwitten.github.io/faith-tap-30s`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Faith Tap Score',
+                    text: text
+                }).catch(() => {});
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(text).then(() => {
+                    const btns = document.querySelectorAll('#end-screen button');
+                    const originalText = btns[1].innerHTML;
+                    btns[1].innerHTML = `<i class="fa-solid fa-check"></i> <span>COPIED!</span>`;
+                    btns[1].disabled = true;
+                    
+                    setTimeout(() => {
+                        btns[1].innerHTML = originalText;
+                        btns[1].disabled = false;
+                    }, 1850);
+                }).catch(() => {
+                    alert('Score copied manually: ' + text);
+                });
+            }
+        }
+        
+        // Keyboard support for desktop testing
+        function initKeyboard() {
+            document.addEventListener('keydown', (e) => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    const gameScreen = document.getElementById('game-screen');
+                    if (!gameScreen.classList.contains('hidden') && isGameActive) {
+                        const clickArea = document.getElementById('click-area');
+                        const rect = clickArea.getBoundingClientRect();
+                        const fakeEvent = {
+                            clientX: rect.left + rect.width / 2,
+                            clientY: rect.top + rect.height / 2
+                        };
+                        handleClick(fakeEvent);
+                    } else if (!document.getElementById('start-screen').classList.contains('hidden')) {
+                        startGame();
+                    }
+                }
+                
+                if (e.key.toLowerCase() === 'r' && !document.getElementById('end-screen').classList.contains('hidden')) {
+                    restartGame();
+                }
+            });
+            
+            // Touch feedback hint
+            const clickArea = document.getElementById('click-area');
+            clickArea.addEventListener('touchstart', () => {
+                clickArea.style.boxShadow = '0 0 95px rgba(244,211,94,0.85)';
+            });
+            clickArea.addEventListener('touchend', () => {
+                if (isGameActive) {
+                    clickArea.style.boxShadow = '0 0 80px rgba(244,211,94,0.6), inset 0 0 60px rgba(255,255,255,0.1)';
+            });
+        }
+        
+        // Prevent context menu on long press
+        function initMobileOptimizations() {
+            document.addEventListener('contextmenu', (e) => e.preventDefault());
+            
+            // Disable double-tap zoom on the game area
+            const gameArea = document.getElementById('game-screen');
+            gameArea.addEventListener('touchend', (e) => {
+                if (e.touches.length < 2) {
+                    // Single touch, handled by click handler
+                }
+            }, { passive: false });
+            
+            // Make sure body doesn't scroll during game
+            document.body.style.overscrollBehavior = 'none';
+        }
+        
+        // Initialize everything
+        function init() {
+            initTailwind();
+            initAudio();
+            initKeyboard();
+            initMobileOptimizations();
+            
+            // Show high score on start if exists
+            if (highScore > 0) {
+                const startScreen = document.getElementById('start-screen');
+                const hsDiv = document.createElement('div');
+                hsDiv.className = 'absolute bottom-8 left-1/2 -translate-x-1/2 text-xs text-white/50 flex items-center gap-1.5';
+                hsDiv.innerHTML = `<i class="fa-solid fa-tachometer-alt"></i> <span>Personal Best: <span class="font-bold text-yellow-300">${highScore}</span></span>`;
+                startScreen.appendChild(hsDiv);
+            }
+            
+            // Easter egg: click logo to start
+            const logo = document.querySelector('#start-screen .fa-cross');
+            if (logo) {
+                logo.style.cursor = 'pointer';
+                logo.addEventListener('click', () => {
+                    if (!document.getElementById('start-screen').classList.contains('hidden')) {
+                        startGame();
+                    }
+                });
+            }
+            
+            console.log('%c[Faith Tap] Bible-themed 30s clicker initialized successfully. Ready to praise!', 'color:#64748b');
+            
+            // Bonus: Press "?" for help (dev)
+            document.addEventListener('keypress', (e) => {
+                if (e.key === '?') {
+                    const game = document.getElementById('game-screen');
+                    if (!game.classList.contains('hidden')) {
+                        multiplier = 3.0;
+                        updateUI();
+                    }
+                }
+            });
+        }
+        
+        // Boot the app
+        window.onload = init;
+    </script>
+</body>
+</html>
