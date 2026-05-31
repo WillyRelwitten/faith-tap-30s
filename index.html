@@ -31,11 +31,6 @@
             text-shadow: 0 0 10px rgba(244, 211, 94, 0.5);
         }
 
-        .cross-glow {
-            filter: drop-shadow(0 0 15px #f4d35e) drop-shadow(0 0 30px #c9a227);
-            transition: transform 0.1s ease;
-        }
-
         .click-area {
             transition: transform 0.05s ease;
             box-shadow: 0 0 40px rgba(244, 211, 94, 0.3),
@@ -81,44 +76,10 @@
             to { transform: rotate(360deg); }
         }
 
-        .game-container {
-            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
-        }
-
-        .score-pop {
-            position: absolute;
-            font-weight: 700;
-            color: #f4d35e;
-            text-shadow: 0 0 8px #c9a227;
-            animation: score-float 0.7s ease-out forwards;
-            pointer-events: none;
-            z-index: 40;
-        }
-
-        @keyframes score-float {
-            0% { opacity: 1; transform: translateY(0) scale(1); }
-            100% { opacity: 0; transform: translateY(-60px) scale(0.7); }
-        }
-
-        .powerup {
-            animation: powerup-bob 1.5s ease-in-out infinite;
-            box-shadow: 0 0 25px #f4d35e;
-        }
-
-        .blessing {
-            animation: blessing-spin 2s linear infinite;
-        }
-
         .timer-bar {
             transition: width 0.1s linear;
         }
 
-        .heavenly-bg {
-            background-image: 
-                radial-gradient(circle at 25% 30%, rgba(244, 211, 94, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 75% 70%, rgba(244, 211, 94, 0.06) 0%, transparent 60%);
-        }
-        
         .cross-svg {
             filter: drop-shadow(0 0 20px #f4d35e);
         }
@@ -229,8 +190,8 @@
                     <div id="multiplier-display" class="font-extrabold text-4xl text-yellow-300 tabular-nums">1.0×</div>
                 </div>
                 <div class="text-right">
-                    <div class="text-white/60 stat-label">BLESSINGS</div>
-                    <div id="blessings-collected" class="font-extrabold text-4xl text-emerald-400 tabular-nums">0/6</div>
+                    <div class="text-white/60 stat-label">POWER-UPS</div>
+                    <div id="blessings-collected" class="font-extrabold text-4xl text-emerald-400 tabular-nums">0/10</div>
                 </div>
             </div>
             
@@ -263,7 +224,7 @@
                 <div class="mt-6 grid grid-cols-3 gap-4 text-center">
                     <div><div class="text-xs text-white/60">CLICKS</div><div id="final-clicks" class="font-extrabold text-2xl">0</div></div>
                     <div><div class="text-xs text-white/60">MAX COMBO</div><div id="final-max-combo" class="font-extrabold text-2xl">0</div></div>
-                    <div><div class="text-xs text-white/60">BLESSINGS</div><div id="final-blessings" class="font-extrabold text-2xl">0</div></div>
+                    <div><div class="text-xs text-white/60">POWER-UPS</div><div id="final-blessings" class="font-extrabold text-2xl">0</div></div>
                 </div>
             </div>
             
@@ -356,7 +317,7 @@
         function updateUI() {
             document.getElementById('score-display').textContent = Math.floor(score);
             document.getElementById('multiplier-display').textContent = `${multiplier.toFixed(1)}×`;
-            document.getElementById('blessings-collected').textContent = `${blessingsCollected}/6`;
+            document.getElementById('blessings-collected').textContent = `${blessingsCollected}/10`;
             const comboEl = document.getElementById('combo-container');
             const comboText = document.getElementById('combo-display');
             if (combo >= 3) {
@@ -380,19 +341,24 @@
             if (!isGameActive) return;
             const container = document.getElementById('powerup-container');
             const powerup = document.createElement('div');
-            const types = ['blessing', 'boost'];
+            const types = ['blessing', 'boost', 'dove'];
             const type = types[Math.floor(Math.random() * types.length)];
             powerup.className = `powerup absolute w-14 h-14 flex items-center justify-center text-3xl cursor-pointer pointer-events-auto ${type === 'blessing' ? 'blessing' : ''}`;
-            powerup.style.left = `${15 + Math.random() * 70}%`;
-            powerup.style.top = `${25 + Math.random() * 45}%`;
+            powerup.style.left = `${10 + Math.random() * 80}%`;
+            powerup.style.top = `${20 + Math.random() * 55}%`;
+            
             if (type === 'blessing') {
                 powerup.innerHTML = `<i class="fa-solid fa-gift text-emerald-400 drop-shadow-[0_0_12px_#34d399]"></i>`;
-                powerup.onclick = () => collectBlessing(powerup, true);
-            } else {
+                powerup.onclick = () => collectBlessing(powerup);
+            } else if (type === 'boost') {
                 powerup.innerHTML = `<i class="fa-solid fa-bolt text-yellow-300 drop-shadow-[0_0_15px_#facc15]"></i>`;
                 powerup.onclick = () => activateBoost(powerup);
+            } else {
+                powerup.innerHTML = `<i class="fa-solid fa-dove text-sky-300 drop-shadow-[0_0_12px_#7dd3fc]"></i>`;
+                powerup.onclick = () => collectDove(powerup);
             }
-            setTimeout(() => { if (powerup.parentNode && isGameActive) { powerup.style.transition = 'opacity 0.3s ease'; powerup.style.opacity = '0'; setTimeout(() => powerup.remove(), 300); } }, 4500);
+            
+            setTimeout(() => { if (powerup.parentNode && isGameActive) { powerup.style.transition = 'opacity 0.3s ease'; powerup.style.opacity = '0'; setTimeout(() => powerup.remove(), 300); } }, 4200);
             container.appendChild(powerup);
         }
         
@@ -402,12 +368,12 @@
             const centerX = rect.left + rect.width / 2; const centerY = rect.top + rect.height / 2;
             element.remove();
             blessingsCollected++;
-            const bonus = Math.floor(35 + Math.random() * 25);
+            const bonus = Math.floor(40 + Math.random() * 30);
             score += bonus * multiplier; clicks += 1;
-            for (let i = 0; i < 14; i++) { setTimeout(() => { createParticle(centerX + (Math.random()-0.5)*60, centerY + (Math.random()-0.5)*40, 'blessing'); }, i * 18); }
+            for (let i = 0; i < 16; i++) { setTimeout(() => { createParticle(centerX + (Math.random()-0.5)*70, centerY + (Math.random()-0.5)*45, 'blessing'); }, i * 16); }
             showScorePop(bonus, centerX - 20, centerY - 10); updateUI();
-            if (Math.random() < 0.65) setTimeout(showVerseToast, 180);
-            if (audioContext) { playClickSound(1.35, 0.75); setTimeout(() => playClickSound(1.55, 0.55), 90); }
+            if (Math.random() < 0.7) setTimeout(showVerseToast, 120);
+            if (audioContext) { playClickSound(1.4, 0.8); setTimeout(() => playClickSound(1.6, 0.6), 80); }
         }
         
         function activateBoost(element) {
@@ -416,12 +382,30 @@
             const centerX = rect.left + rect.width / 2; const centerY = rect.top + rect.height / 2;
             element.remove();
             const oldMultiplier = multiplier;
-            multiplier = Math.min(4.5, multiplier + 1.8);
+            multiplier = Math.min(5.0, multiplier + 2.0);
             const clickArea = document.getElementById('click-area');
-            clickArea.style.boxShadow = '0 0 90px rgba(250, 204, 21, 0.9), 0 0 140px rgba(234, 179, 8, 0.6)';
-            setTimeout(() => { if (isGameActive) { multiplier = Math.max(1.0, oldMultiplier); clickArea.style.boxShadow = '0 0 80px rgba(244,211,94,0.6), inset 0 0 60px rgba(255,255,255,0.1)'; updateUI(); } }, 4800);
-            for (let i = 0; i < 22; i++) { setTimeout(() => { createParticle(centerX + (Math.random()-0.5)*80, centerY + (Math.random()-0.5)*50); }, i * 12); }
-            showVerseToast(); updateUI(); if (audioContext) playClickSound(0.85, 0.9);
+            clickArea.style.boxShadow = '0 0 100px rgba(250, 204, 21, 0.95), 0 0 160px rgba(234, 179, 8, 0.7)';
+            setTimeout(() => { if (isGameActive) { multiplier = Math.max(1.0, oldMultiplier); clickArea.style.boxShadow = '0 0 80px rgba(244,211,94,0.6), inset 0 0 60px rgba(255,255,255,0.1)'; updateUI(); } }, 5200);
+            for (let i = 0; i < 26; i++) { setTimeout(() => { createParticle(centerX + (Math.random()-0.5)*90, centerY + (Math.random()-0.5)*55); }, i * 11); }
+            showVerseToast(); updateUI(); if (audioContext) playClickSound(0.8, 0.95);
+        }
+        
+        function collectDove(element) {
+            if (!isGameActive || !element.parentNode) return;
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2; const centerY = rect.top + rect.height / 2;
+            element.remove();
+            blessingsCollected++;
+            const bonus = Math.floor(25 + Math.random() * 20);
+            score += bonus * multiplier;
+            for (let i = 0; i < 12; i++) { setTimeout(() => { createParticle(centerX + (Math.random()-0.5)*65, centerY + (Math.random()-0.5)*40, 'blessing'); }, i * 20); }
+            showScorePop(bonus, centerX - 18, centerY - 8); updateUI();
+            if (audioContext) playClickSound(1.1, 0.7);
+            
+            // Gentle auto-click burst (3 extra taps)
+            setTimeout(() => { if (isGameActive) { score += Math.floor(8 * multiplier); updateUI(); createParticle(centerX + 20, centerY - 30); } }, 400);
+            setTimeout(() => { if (isGameActive) { score += Math.floor(8 * multiplier); updateUI(); createParticle(centerX - 15, centerY - 40); } }, 750);
+            setTimeout(() => { if (isGameActive) { score += Math.floor(8 * multiplier); updateUI(); createParticle(centerX + 5, centerY - 25); } }, 1100);
         }
         
         function handleClick(e) {
@@ -442,12 +426,12 @@
             updateUI();
             clickArea.style.transform = 'scale(0.88)';
             setTimeout(() => { if (clickArea) clickArea.style.transform = 'scale(1)'; }, 65);
-            for (let i = 0; i < 7; i++) { setTimeout(() => { createParticle(rect.left + (clickX - rect.left) + (Math.random() - 0.5) * 45, rect.top + (clickY - rect.top) - 15 + (Math.random() - 0.5) * 30); }, i * 22); }
+            for (let i = 0; i < 8; i++) { setTimeout(() => { createParticle(rect.left + (clickX - rect.left) + (Math.random() - 0.5) * 50, rect.top + (clickY - rect.top) - 12 + (Math.random() - 0.5) * 35); }, i * 18); }
             showScorePop(points, clickX - 18, clickY - 35);
             const pitch = 0.85 + Math.min(combo * 0.06, 0.75);
             playClickSound(pitch, 0.55 + Math.min(combo * 0.03, 0.35));
-            if (clicks % 7 === 0 && Math.random() < 0.75) setTimeout(showVerseToast, 120);
-            if (clicks === 12) document.getElementById('click-hint').textContent = "Nice combo! Keep it going!";
+            if (clicks % 6 === 0 && Math.random() < 0.8) setTimeout(showVerseToast, 100);
+            if (clicks === 10) document.getElementById('click-hint').textContent = "Amazing! Keep the fire burning!";
         }
         
         function startTimer() {
@@ -463,12 +447,20 @@
         
         function startPowerupSpawning() {
             let spawned = 0;
-            const totalToSpawn = 5 + Math.floor(Math.random() * 2);
+            const totalToSpawn = 9 + Math.floor(Math.random() * 3); // 9-11 power-ups
+            
             powerupInterval = setInterval(() => {
                 if (!isGameActive || spawned >= totalToSpawn) { clearInterval(powerupInterval); return; }
-                spawnPowerup(); spawned++;
-            }, 3800);
-            setTimeout(() => { if (isGameActive && spawned < totalToSpawn) { spawnPowerup(); spawned++; } }, 1400);
+                spawnPowerup();
+                spawned++;
+                // Chance to spawn a second one quickly
+                if (Math.random() < 0.35 && spawned < totalToSpawn) {
+                    setTimeout(() => { if (isGameActive && spawned < totalToSpawn) { spawnPowerup(); spawned++; } }, 280);
+                }
+            }, 2100);
+            
+            // First one faster
+            setTimeout(() => { if (isGameActive && spawned < totalToSpawn) { spawnPowerup(); spawned++; } }, 900);
         }
         
         function startGame() {
@@ -487,7 +479,7 @@
             if (!audioContext) initAudio();
             startTimer();
             startPowerupSpawning();
-            setTimeout(() => { if (isGameActive && Math.random() < 0.8) showVerseToast(); }, 1200);
+            setTimeout(() => { if (isGameActive && Math.random() < 0.85) showVerseToast(); }, 1100);
             const cross = document.getElementById('click-area');
             cross.style.boxShadow = '0 0 80px rgba(244,211,94,0.6), inset 0 0 60px rgba(255,255,255,0.1)';
         }
@@ -500,11 +492,11 @@
             const rankEl = document.getElementById('score-rank');
             finalScoreEl.textContent = Math.floor(score);
             let rank = '', rankColor = '';
-            if (score >= 380) { rank = 'SAINT STATUS'; rankColor = 'bg-gradient-to-r from-purple-500 to-violet-600 text-white'; }
-            else if (score >= 290) { rank = 'APOSTLE'; rankColor = 'bg-gradient-to-r from-amber-500 to-yellow-600 text-white'; }
-            else if (score >= 210) { rank = 'EVANGELIST'; rankColor = 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white'; }
-            else if (score >= 140) { rank = 'DISCIPLE'; rankColor = 'bg-gradient-to-r from-sky-500 to-blue-600 text-white'; }
-            else if (score >= 75) { rank = 'PRAYER WARRIOR'; rankColor = 'bg-gradient-to-r from-orange-500 to-red-500 text-white'; }
+            if (score >= 420) { rank = 'SAINT STATUS'; rankColor = 'bg-gradient-to-r from-purple-500 to-violet-600 text-white'; }
+            else if (score >= 320) { rank = 'APOSTLE'; rankColor = 'bg-gradient-to-r from-amber-500 to-yellow-600 text-white'; }
+            else if (score >= 230) { rank = 'EVANGELIST'; rankColor = 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white'; }
+            else if (score >= 155) { rank = 'DISCIPLE'; rankColor = 'bg-gradient-to-r from-sky-500 to-blue-600 text-white'; }
+            else if (score >= 85) { rank = 'PRAYER WARRIOR'; rankColor = 'bg-gradient-to-r from-orange-500 to-red-500 text-white'; }
             else { rank = 'FAITH SEEKER'; rankColor = 'bg-white/20 text-white'; }
             rankEl.textContent = rank;
             rankEl.className = `inline-block px-5 py-1 rounded-full text-sm font-extrabold ${rankColor}`;
@@ -516,19 +508,19 @@
             document.getElementById('high-score-display').textContent = highScore;
             const subtitle = document.getElementById('end-subtitle');
             if (isNewHigh) { subtitle.innerHTML = `<span class="text-emerald-400 font-bold">★ NEW HIGH SCORE! ★</span>`; subtitle.style.color = '#4ade80'; }
-            else if (score > 200) subtitle.textContent = 'Incredible faith! The Lord is pleased.';
-            else if (score > 120) subtitle.textContent = 'Strong praise! Keep growing!';
+            else if (score > 220) subtitle.textContent = 'Incredible faith! The Lord is pleased.';
+            else if (score > 130) subtitle.textContent = 'Strong praise! Keep growing!';
             else subtitle.textContent = 'Great effort, disciple!';
             document.getElementById('game-screen').classList.add('hidden');
             document.getElementById('end-screen').classList.remove('hidden');
-            setTimeout(() => { createConfetti(); if (score > 150) setTimeout(createConfetti, 380); playCelebrationSound(); }, 280);
-            setTimeout(() => { if (!document.getElementById('end-screen').classList.contains('hidden')) showVerseToast(); }, 1350);
+            setTimeout(() => { createConfetti(); if (score > 170) setTimeout(createConfetti, 350); playCelebrationSound(); }, 260);
+            setTimeout(() => { if (!document.getElementById('end-screen').classList.contains('hidden')) showVerseToast(); }, 1250);
         }
         
         function createConfetti() {
             const colors = ['#f4d35e', '#fbbf24', '#fcd34d', '#fef08c', '#ffffff'];
             const container = document.body;
-            for (let i = 0; i < 85; i++) {
+            for (let i = 0; i < 90; i++) {
                 setTimeout(() => {
                     const confetto = document.createElement('div');
                     confetto.style.position = 'fixed';
@@ -547,7 +539,7 @@
                     const angle = Math.random() * 70 + 45;
                     const distance = 380 + Math.random() * 520;
                     setTimeout(() => { confetto.style.transform = `translateY(${distance}px) rotate(${angle * (Math.random() > 0.5 ? 1 : -1) * 2.8}deg)`; confetto.style.opacity = '0'; setTimeout(() => confetto.remove(), duration + 200); }, 40);
-                }, i * 1.8);
+                }, i * 1.6);
             }
         }
         
@@ -603,7 +595,7 @@
             }
             const logo = document.querySelector('#start-screen .fa-cross');
             if (logo) { logo.style.cursor = 'pointer'; logo.addEventListener('click', () => { if (!document.getElementById('start-screen').classList.contains('hidden')) startGame(); }); }
-            console.log('%c[Faith Tap] Ready to praise!', 'color:#64748b');
+            console.log('%c[Faith Tap] More power-ups added! Ready to praise!', 'color:#64748b');
         }
         window.onload = init;
     </script>
